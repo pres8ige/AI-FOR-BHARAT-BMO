@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 35 80% 88%;
+    --foreground: 180 50% 20%;
+    --card: 180 45% 68%;
+    --card-foreground: 35 100% 10%;
+    --popover: 180 45% 68%;
+    --popover-foreground: 35 100% 10%;
+    --primary: 180 65% 55%;
+    --primary-foreground: 35 100% 98%;
+    --secondary: 45 100% 68%;
+    --secondary-foreground: 180 50% 20%;
+    --muted: 35 50% 75%;
+    --muted-foreground: 180 30% 45%;
+    --accent: 340 90% 60%;
+    --accent-foreground: 35 100% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 60% 80%;
+    --input: 35 60% 80%;
+    --ring: 180 65% 55%;
+    --chart-1: 180 65% 55%;
+    --chart-2: 45 100% 68%;
+    --chart-3: 340 90% 60%;
+    --chart-4: 270 75% 62%;
+    --chart-5: 200 80% 65%;
+    --radius: 1.5rem;
+    --sidebar-background: 180 50% 65%;
+    --sidebar-foreground: 35 100% 10%;
+    --sidebar-primary: 180 65% 55%;
+    --sidebar-primary-foreground: 35 100% 98%;
+    --sidebar-accent: 45 100% 68%;
+    --sidebar-accent-foreground: 180 50% 20%;
+    --sidebar-border: 35 60% 75%;
+    --sidebar-ring: 180 65% 55%;
+  }
+  .dark {
+    --background: 240 20% 12%;
+    --foreground: 180 40% 92%;
+    --card: 240 25% 18%;
+    --card-foreground: 180 35% 90%;
+    --popover: 240 25% 18%;
+    --popover-foreground: 180 35% 90%;
+    --primary: 180 65% 55%;
+    --primary-foreground: 240 20% 12%;
+    --secondary: 45 100% 60%;
+    --secondary-foreground: 240 20% 12%;
+    --muted: 240 15% 28%;
+    --muted-foreground: 180 20% 60%;
+    --accent: 340 85% 55%;
+    --accent-foreground: 240 20% 12%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 20% 22%;
+    --input: 240 20% 22%;
+    --ring: 180 65% 55%;
+    --chart-1: 180 65% 55%;
+    --chart-2: 45 100% 60%;
+    --chart-3: 340 85% 55%;
+    --chart-4: 270 75% 62%;
+    --chart-5: 200 80% 65%;
+    --sidebar-background: 240 30% 20%;
+    --sidebar-foreground: 180 40% 92%;
+    --sidebar-primary: 180 65% 55%;
+    --sidebar-primary-foreground: 240 20% 12%;
+    --sidebar-accent: 45 100% 60%;
+    --sidebar-accent-foreground: 240 20% 12%;
+    --sidebar-border: 240 20% 25%;
+    --sidebar-ring: 180 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(160, 215, 150, 0.3); }
+    50% { box-shadow: 0 0 30px rgba(160, 215, 150, 0.5); }
+  }
+  
+  @keyframes pulse-gentle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+  
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+  
+  .animate-pulse-gentle {
+    animation: pulse-gentle 2s ease-in-out infinite;
+  }
+  
+  .animate-slide-in-left {
+    animation: slide-in-left 0.5s ease-out;
+  }
+  
+  .animate-slide-in-right {
+    animation: slide-in-right 0.5s ease-out;
+  }
+  
+  @keyframes bounce-gentle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-2deg); }
+    75% { transform: rotate(2deg); }
+  }
+  
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .animate-bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
+  }
+  
+  .animate-wiggle {
+    animation: wiggle 0.5s ease-in-out;
+  }
+  
+  .animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+  }
+}
